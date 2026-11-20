@@ -68,6 +68,9 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/events/**").permitAll()
                 .requestMatchers("/api/stylist/**").permitAll()
                 .requestMatchers("/api/admin/analytics/**").hasAnyRole("ADMIN", "STAFF")
+                // Defense in depth: every admin route needs a staff or admin account,
+                // even when a controller forgets @PreAuthorize. Controllers can narrow this to ADMIN.
+                .requestMatchers("/api/admin/**").hasAnyRole("ADMIN", "STAFF")
                 // Swagger UI & OpenAPI docs
                 .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
 
