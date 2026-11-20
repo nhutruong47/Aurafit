@@ -60,6 +60,8 @@ public class SecurityConfig {
 
                 // Public product browsing (future catalog endpoints)
                 .requestMatchers("/api/public/**").permitAll()
+                // Third-party webhooks: no AuraFit login; the controller checks the shared webhook secret
+                .requestMatchers(HttpMethod.POST, "/api/webhook/ghn").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/interactions").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/try-on").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/costumes/**").permitAll()

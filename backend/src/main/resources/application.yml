@@ -158,6 +158,10 @@ ghn:
   shop:
     id: ${GHN_SHOP_ID:}
 
+  # Shared secret that GHN must send (X-Webhook-Token header or ?token= in the callback URL).
+  # Empty = GHN webhook disabled (every call is rejected).
+  webhook-token: ${GHN_WEBHOOK_TOKEN:}
+
 # ── OpenAI Virtual Try-On ────────────────────────────────────────────────────
 openai:
   api-key: ${OPENAI_API_KEY:}
