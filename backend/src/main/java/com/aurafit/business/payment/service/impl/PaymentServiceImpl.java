@@ -16,6 +16,8 @@ import com.aurafit.business.payment.enums.PaymentMethod;
 import com.aurafit.business.payment.enums.PaymentStatus;
 import com.aurafit.common.exception.BadRequestException;
 import com.aurafit.common.exception.ResourceNotFoundException;
+import com.aurafit.common.exception.UnauthorizedException;
+import com.aurafit.security.WebhookSecrets;
 import com.aurafit.business.catalog.repository.CostumeItemRepository;
 import com.aurafit.business.payment.repository.PaymentRepository;
 import com.aurafit.business.order.repository.RentalOrderRepository;
@@ -138,25 +140,28 @@ public class PaymentServiceImpl implements PaymentService {
         @Override
         @Transactional(rollbackFor = Exception.class)
         public void processSePayWebhook(SePayWebhookRequest webhookBody, String authToken) {
-                log.info("Received webhook: {}", webhookBody);
-                log.info("Auth token provided: {}", authToken != null ? "yes" : "no");
-                log.info("Expected secret: {}", sepayWebhookSecret);
-
-                // Allow empty or missing token for testing (SePay sends Apikey header)
-                if (sepayWebhookSecret != null && !sepayWebhookSecret.isBlank()) {
-                    if (authToken == null) {
-                        log.warn("REJECTED: Missing Authorization header. Expected value: '{}'", sepayWebhookSecret);
-                        throw new BadRequestException("Invalid Webhook Token");
-                    }
-                    if (!authToken.equals(sepayWebhookSecret)) {
-                        log.warn("REJECTED: Token mismatch. Received='{}' Expected='{}'", authToken, sepayWebhookSecret);
-                        throw new BadRequestException("Invalid Webhook Token");
-                    }
-                } else {
-                    log.warn("WARNING: sepayWebhookSecret not configured, allowing all requests");
+                // 0) Authenticate before touching any data. Fail-closed: no configured secret means no webhook.
+                //    Never log the configured secret or the token that was sent.
+                if (!WebhookSecrets.matches(authToken, sepayWebhookSecret)) {
+                        if (!WebhookSecrets.isConfigured(sepayWebhookSecret)) {
+                                log.error("SePay webhook rejected: SEPAY_WEBHOOK_SECRET is not configured");
+                        } else {
+                                log.warn("SePay webhook rejected: missing or invalid token (sePayId={})",
+                                                webhookBody.sePayId());
+                        }
+                        throw new UnauthorizedException("Invalid webhook token");
                 }
 
-                log.info("Token validated successfully");
+                log.info("SePay webhook accepted: sePayId={} gateway={} transferType={} amount={}",
+                                webhookBody.sePayId(), webhookBody.gateway(), webhookBody.transferType(),
+                                webhookBody.getTransferAmount());
+
+                // Only money coming into the shop account can pay for an order (SePay sends "in" / "out").
+                if (webhookBody.transferType() != null && !"in".equalsIgnoreCase(webhookBody.transferType())) {
+                        log.info("SePay webhook ignored: transferType={} sePayId={}",
+                                        webhookBody.transferType(), webhookBody.sePayId());
+                        return;
+                }
 
                 // 1) Idempotency - use sePayId (id field) as dedup key
                 Long sePayId = webhookBody.sePayId();
