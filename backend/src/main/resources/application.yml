@@ -64,6 +64,12 @@ app:
     image-folder: ${UPLOAD_IMAGE_FOLDER:aurafit}
     max-image-size-bytes: ${UPLOAD_MAX_IMAGE_SIZE_BYTES:5242880}
 
+  dev:
+    # LOCAL ONLY. Enables POST /api/public/payment/test-webhook, which confirms orders WITHOUT payment.
+    # Not tied to the "dev" profile on purpose. Never set APP_DEV_PAYMENT_SIMULATOR_ENABLED on Cloud Run.
+    payment-simulator:
+      enabled: ${APP_DEV_PAYMENT_SIMULATOR_ENABLED:false}
+
 
 ai:
   enabled: ${AI_ENABLED:false}
