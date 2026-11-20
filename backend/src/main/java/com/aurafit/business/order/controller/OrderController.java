@@ -57,10 +57,13 @@ public class OrderController {
     @PostMapping("/{orderId}/extend")
     @Operation(summary = "Extend rental period for an order")
     public ResponseEntity<ApiResponse<OrderResponse>> extendRentalOrder(
+            Authentication authentication,
             @PathVariable Long orderId,
             @RequestParam java.time.LocalDate newEndDate
     ) {
-        return ResponseEntity.ok(ApiResponse.success("Order extended successfully.", orderService.extendRentalOrder(orderId, newEndDate)));
+        Long userId = extractUserId(authentication);
+        return ResponseEntity.ok(ApiResponse.success("Order extended successfully.",
+                orderService.extendRentalOrder(orderId, userId, newEndDate)));
     }
 
     @GetMapping

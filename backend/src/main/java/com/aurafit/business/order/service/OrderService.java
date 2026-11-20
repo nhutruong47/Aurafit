@@ -27,7 +27,8 @@ public interface OrderService {
      */
     CheckoutSessionResponse placeOrder(Long userId, CheckoutRequest request);
 
-    OrderResponse extendRentalOrder(Long orderId, LocalDate newEndDate);
+    /** Extends an order owned by {@code userId}; orders of other customers are reported as not found. */
+    OrderResponse extendRentalOrder(Long orderId, Long userId, LocalDate newEndDate);
 
     OrderResponse compensateOrder(Long orderId, String reason);
 

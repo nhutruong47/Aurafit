@@ -307,9 +307,14 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public OrderResponse extendRentalOrder(Long orderId, LocalDate newEndDate) {
+    public OrderResponse extendRentalOrder(Long orderId, Long userId, LocalDate newEndDate) {
         RentalOrder order = rentalOrderRepository.findByIdWithDetailsAndCostumes(orderId)
                 .orElseThrow(() -> new ResourceNotFoundException("RentalOrder", "id", orderId));
+
+        // Only the customer who owns the order may extend it. Answer "not found" so order ids cannot be probed.
+        if (order.getUser() == null || !order.getUser().getId().equals(userId)) {
+            throw new ResourceNotFoundException("RentalOrder", "id", orderId);
+        }
 
         if (order.getStatus() != OrderStatus.RENTED && order.getStatus() != OrderStatus.CONFIRMED) {
             throw new BadRequestException("Chỉ có thể gia hạn khi đơn hàng đang ở trạng thái CONFIRMED hoặc RENTED.");
