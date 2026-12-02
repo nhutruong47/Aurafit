@@ -5,12 +5,14 @@ import com.aurafit.business.advertisement.dto.AdvertisementRequest;
 import com.aurafit.business.advertisement.service.AdvertisementService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/admin/advertisements")
+@PreAuthorize("hasRole('ADMIN')")
 public class AdminAdvertisementController {
 
     private final AdvertisementService service;

@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.async.AsyncRequestNotUsableException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.MultipartException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import org.springframework.dao.DataIntegrityViolationException;
 import java.time.LocalDateTime;
@@ -59,6 +60,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleResourceNotFound(ResourceNotFoundException ex, HttpServletRequest request) {
         return buildErrorResponse(HttpStatus.NOT_FOUND, "Not Found", ex.getMessage() + " 🔍", request.getRequestURI());
+    }
+
+    /** Unknown URL (Spring 6.1+ raises this instead of a plain 404). Without it the catch-all below answers 500. */
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<ErrorResponse> handleNoResourceFound(NoResourceFoundException ex, HttpServletRequest request) {
+        return buildErrorResponse(HttpStatus.NOT_FOUND, "Not Found", "Không tìm thấy đường dẫn bạn yêu cầu 🔍", request.getRequestURI());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
