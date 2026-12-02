@@ -102,13 +102,22 @@ apiClient.interceptors.response.use(
     }
 
     const originalRequest = error.config;
+    const requestUrl = originalRequest?.url || '';
+    const isAuthEndpoint = [
+      '/auth/login',
+      '/auth/register',
+      '/auth/password/',
+      '/auth/logout',
+      '/auth/refresh',
+    ].some((path) => requestUrl.includes(path));
 
-    // Skip refresh logic while logging out, after a retry, or for login itself
+    // Skip refresh logic while logging out, after a retry, or on public/session auth endpoints
     if (
       isLoggingOut ||
       error.response?.status !== 401 ||
+      !originalRequest ||
       originalRequest._retry ||
-      originalRequest.url?.includes('/auth/login')
+      isAuthEndpoint
     ) {
       return Promise.reject(error);
     }

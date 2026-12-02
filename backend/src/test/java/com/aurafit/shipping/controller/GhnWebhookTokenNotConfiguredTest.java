@@ -3,6 +3,7 @@ package com.aurafit.shipping.controller;
 import com.aurafit.business.order.repository.RentalOrderRepository;
 import com.aurafit.business.order.service.OrderService;
 import com.aurafit.business.shipping.controller.GhnWebhookController;
+import com.aurafit.business.user.repository.UserRepository;
 import com.aurafit.common.exception.GlobalExceptionHandler;
 import com.aurafit.config.SecurityConfig;
 import com.aurafit.security.JwtAuthenticationFilter;
@@ -49,6 +50,9 @@ class GhnWebhookTokenNotConfiguredTest {
 
     @MockBean
     private UserDetailsService userDetailsService;
+
+    @MockBean
+    private UserRepository userRepository;
 
     @Test
     void rejectsAnonymousCallerWithEmptyToken() throws Exception {

@@ -4,6 +4,7 @@ import com.aurafit.business.advertisement.controller.AdminAdvertisementControlle
 import com.aurafit.business.advertisement.dto.AdvertisementDto;
 import com.aurafit.business.advertisement.dto.AdvertisementRequest;
 import com.aurafit.business.advertisement.service.AdvertisementService;
+import com.aurafit.business.user.repository.UserRepository;
 import com.aurafit.common.exception.GlobalExceptionHandler;
 import com.aurafit.config.SecurityConfig;
 import com.aurafit.security.JwtAuthenticationFilter;
@@ -56,6 +57,9 @@ class AdminAdvertisementControllerSecurityTest {
 
     @MockBean
     private UserDetailsService userDetailsService;
+
+    @MockBean
+    private UserRepository userRepository;
 
     @Test
     void anonymousUserCannotListAds() throws Exception {

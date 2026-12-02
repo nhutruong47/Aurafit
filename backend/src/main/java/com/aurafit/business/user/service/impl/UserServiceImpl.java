@@ -19,6 +19,7 @@ import com.aurafit.business.user.repository.UserRepository;
 import com.aurafit.security.CustomUserDetailsService;
 import com.aurafit.security.JwtTokenProvider;
 import com.aurafit.business.user.service.UserService;
+import io.jsonwebtoken.JwtException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -82,10 +83,20 @@ public class UserServiceImpl implements UserService {
             throw new UnauthorizedException("Phiên làm việc không hợp lệ hoặc đã hết hạn, vui lòng đăng nhập lại.");
         }
 
-        String email = jwtTokenProvider.extractUsername(refreshToken);
+        final String email;
+        final String tokenType;
+        final Integer tokenVersion;
+        try {
+            email = jwtTokenProvider.extractUsername(refreshToken);
+            tokenType = jwtTokenProvider.extractTokenType(refreshToken);
+            tokenVersion = jwtTokenProvider.extractTokenVersion(refreshToken);
+        } catch (JwtException | IllegalArgumentException ex) {
+            throw new UnauthorizedException("Phiên làm việc không hợp lệ hoặc đã hết hạn, vui lòng đăng nhập lại.");
+        }
+
         UserDetails userDetails = customUserDetailsService.loadUserByUsername(email);
 
-        if (!"REFRESH".equals(jwtTokenProvider.extractTokenType(refreshToken))) {
+        if (!"REFRESH".equals(tokenType)) {
             throw new UnauthorizedException("Mã xác thực không hợp lệ, vui lòng đăng nhập lại.");
         }
 
@@ -96,7 +107,6 @@ public class UserServiceImpl implements UserService {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new ResourceNotFoundException("Người dùng không tồn tại trong hệ thống."));
 
-        Integer tokenVersion = jwtTokenProvider.extractTokenVersion(refreshToken);
         if (tokenVersion == null || !tokenVersion.equals(user.getTokenVersion())) {
             throw new UnauthorizedException("Phiên đăng nhập đã bị thu hồi, vui lòng đăng nhập lại.");
         }

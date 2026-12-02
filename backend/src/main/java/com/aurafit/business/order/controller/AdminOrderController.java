@@ -14,8 +14,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import org.springframework.jdbc.core.JdbcTemplate;
-import jakarta.annotation.PostConstruct;
 import jakarta.validation.Valid;
 
 @RestController
@@ -24,18 +22,6 @@ import jakarta.validation.Valid;
 public class AdminOrderController {
 
     private final OrderService orderService;
-    private final JdbcTemplate jdbcTemplate;
-
-    @PostConstruct
-    public void fixDbConstraints() {
-        try {
-            jdbcTemplate.execute("ALTER TABLE rental_orders DROP CONSTRAINT IF EXISTS rental_orders_status_check;");
-            jdbcTemplate.execute("ALTER TABLE rental_orders DROP CONSTRAINT IF EXISTS rental_orders_status_check1;");
-            System.out.println("Dropped rental_orders_status_check constraint!");
-        } catch(Exception e) {
-            e.printStackTrace();
-        }
-    }
 
     @GetMapping("/statuses")
     @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")

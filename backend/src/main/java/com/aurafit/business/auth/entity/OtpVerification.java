@@ -53,6 +53,9 @@ public class OtpVerification extends BaseEntity {
     @Column(name = "purpose", nullable = false, length = 20)
     private String purpose = "REGISTRATION";
 
+    @Column(name = "failed_attempts", nullable = false)
+    private int failedAttempts = 0;
+
     public boolean isExpired() {
         return LocalDateTime.now().isAfter(expiresAt);
     }

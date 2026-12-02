@@ -7,17 +7,18 @@ import com.aurafit.business.auth.repository.OtpVerificationRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.security.SecureRandom;
 import java.time.LocalDateTime;
-import java.util.Random;
 
 @Service
 public class OtpServiceImpl implements OtpService {
 
     private static final int OTP_TTL_MINUTES = 5;
     private static final int OTP_LENGTH = 6;
+    private static final int MAX_FAILED_ATTEMPTS = 5;
 
     private final OtpVerificationRepository repository;
-    private final Random random = new Random();
+    private final SecureRandom random = new SecureRandom();
 
     public OtpServiceImpl(OtpVerificationRepository repository) {
         this.repository = repository;
@@ -49,6 +50,7 @@ public class OtpServiceImpl implements OtpService {
         entry.setPhone(phone);
         entry.setPasswordHash(passwordHash);
         entry.setPurpose(purpose);
+        entry.setFailedAttempts(0);
         repository.save(entry);
     }
 
@@ -70,10 +72,19 @@ public class OtpServiceImpl implements OtpService {
 
     /**
      * Verifies that the supplied code matches the stored entry.
+     * Enforces a maximum failed-attempt limit and invalidates the OTP once exceeded.
      */
+    @Transactional(noRollbackFor = BadRequestException.class)
     public void verify(String email, String inputCode, String purpose) {
         OtpVerification entry = getValidEntry(email, purpose);
         if (!entry.getOtpCode().equals(inputCode)) {
+            int attempts = entry.getFailedAttempts() + 1;
+            if (attempts >= MAX_FAILED_ATTEMPTS) {
+                repository.deleteByEmail(email);
+                throw new BadRequestException("Bạn đã nhập sai mã OTP quá 5 lần. Vui lòng yêu cầu gửi lại mã mới.");
+            }
+            entry.setFailedAttempts(attempts);
+            repository.save(entry);
             throw new BadRequestException("Mã xác thực OTP không chính xác. Vui lòng thử lại.");
         }
     }

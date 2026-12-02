@@ -4,6 +4,7 @@ import com.aurafit.business.payment.controller.PaymentSimulatorController;
 import com.aurafit.business.payment.controller.SePayWebhookController;
 import com.aurafit.business.payment.dto.request.SePayWebhookRequest;
 import com.aurafit.business.payment.service.PaymentService;
+import com.aurafit.business.user.repository.UserRepository;
 import com.aurafit.common.exception.GlobalExceptionHandler;
 import com.aurafit.config.SecurityConfig;
 import com.aurafit.security.JwtAuthenticationFilter;
@@ -49,6 +50,9 @@ class PaymentSimulatorEnabledTest {
 
     @MockBean
     private UserDetailsService userDetailsService;
+
+    @MockBean
+    private UserRepository userRepository;
 
     @Test
     void simulatorWorksWhenExplicitlyEnabled() throws Exception {

@@ -60,3 +60,10 @@ sepay:
   webhook-secret: ${SEPAY_WEBHOOK_SECRET:}
   va-account: ${SEPAY_VA_ACCOUNT:}
   vietqr-base-url: ${SEPAY_VIETQR_BASE_URL:https://qr.sepay.vn/img}
+
+# -- OpenAPI / Swagger ---------------------------------------------------------
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

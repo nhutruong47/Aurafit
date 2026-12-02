@@ -2,6 +2,7 @@ package com.aurafit.order.controller;
 
 import com.aurafit.business.order.controller.OrderController;
 import com.aurafit.business.order.service.OrderService;
+import com.aurafit.business.user.repository.UserRepository;
 import com.aurafit.business.user.service.UserService;
 import com.aurafit.common.exception.GlobalExceptionHandler;
 import com.aurafit.common.exception.ResourceNotFoundException;
@@ -55,6 +56,9 @@ class OrderControllerExtendTest {
 
     @MockBean
     private UserDetailsService userDetailsService;
+
+    @MockBean
+    private UserRepository userRepository;
 
     @Test
     void anonymousUserCannotExtendAnOrder() throws Exception {

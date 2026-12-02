@@ -22,6 +22,7 @@ import com.aurafit.business.payment.repository.PaymentRepository;
 import com.aurafit.business.shipping.service.GhnIntegrationService;
 import com.aurafit.business.user.entity.User;
 import com.aurafit.business.user.repository.UserRepository;
+import com.aurafit.common.exception.BadRequestException;
 import com.aurafit.common.exception.ResourceNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -117,6 +118,21 @@ class OrderServiceImplExtendOwnershipTest {
         assertEquals(newEnd, order.getDetails().get(0).getRentalEndDate());
         assertEquals(new BigDecimal("300000"), order.getExtensionFee());
         verify(rentalOrderRepository).save(order);
+    }
+
+    @Test
+    void ownerCannotShortenOrKeepSameEndDate() {
+        LocalDate currentEnd = LocalDate.now().plusDays(4);
+        RentalOrder order = rentedOrderOwnedBy(OWNER_ID, currentEnd);
+        when(rentalOrderRepository.findByIdWithDetailsAndCostumes(ORDER_ID)).thenReturn(Optional.of(order));
+
+        assertThrows(BadRequestException.class,
+                () -> orderService.extendRentalOrder(ORDER_ID, OWNER_ID, currentEnd.minusDays(1)));
+        assertThrows(BadRequestException.class,
+                () -> orderService.extendRentalOrder(ORDER_ID, OWNER_ID, currentEnd));
+
+        verify(rentalOrderRepository, never()).save(any());
+        assertEquals(currentEnd, order.getRentalEndDate());
     }
 
     private static RentalOrder rentedOrderOwnedBy(long ownerId, LocalDate currentEnd) {

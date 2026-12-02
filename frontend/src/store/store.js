@@ -1,6 +1,14 @@
 import { configureStore, createListenerMiddleware, isAnyOf } from '@reduxjs/toolkit';
 import authReducer, { clearCurrentUser, setCurrentUser } from './authSlice';
-import cartReducer, { addCartItem, clearCart, removeCartItem, updateCartQuantity } from './cartSlice';
+import cartReducer, {
+  addCartItem,
+  clearCart,
+  removeCartItem,
+  setCartItems,
+  updateCartItemDates,
+  updateCartItemVariant,
+  updateCartQuantity,
+} from './cartSlice';
 import { saveJson } from './browserStorage';
 
 const listenerMiddleware = createListenerMiddleware();
@@ -13,7 +21,15 @@ listenerMiddleware.startListening({
 });
 
 listenerMiddleware.startListening({
-  matcher: isAnyOf(addCartItem, updateCartQuantity, removeCartItem, clearCart),
+  matcher: isAnyOf(
+    addCartItem,
+    updateCartQuantity,
+    updateCartItemDates,
+    updateCartItemVariant,
+    removeCartItem,
+    clearCart,
+    setCartItems
+  ),
   effect: (_, listenerApi) => {
     saveJson('aurafitCartItems', listenerApi.getState().cart.items);
   },

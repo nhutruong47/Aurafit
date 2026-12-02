@@ -31,4 +31,14 @@ class ProductionConfigTest {
             assertThat(yml).doesNotContain("api-key: ***");
         }
     }
+
+    @Test
+    void prodYml_disablesSwaggerAndApiDocs() throws Exception {
+        String prod = Files.readString(Path.of("src/main/resources/application-prod.yml"));
+        assertThat(prod)
+                .contains("springdoc:")
+                .contains("api-docs:")
+                .contains("swagger-ui:")
+                .contains("enabled: false");
+    }
 }

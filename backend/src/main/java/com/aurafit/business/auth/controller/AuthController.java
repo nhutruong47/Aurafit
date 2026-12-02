@@ -94,7 +94,9 @@ public class AuthController {
             @Valid @RequestBody VerifyOtpRequestDTO request) {
 
         AuthResponseDTO result = authService.verifyOtpAndRegister(request);
+        ResponseCookie cookie = buildRefreshCookie(result.refreshToken());
         return ResponseEntity.status(HttpStatus.CREATED)
+                .header(HttpHeaders.SET_COOKIE, cookie.toString())
                 .body(ApiResponse.success("Đăng ký tài khoản thành công!", result));
     }
 

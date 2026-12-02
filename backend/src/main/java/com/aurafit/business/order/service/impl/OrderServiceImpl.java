@@ -320,6 +320,10 @@ public class OrderServiceImpl implements OrderService {
             throw new BadRequestException("Chỉ có thể gia hạn khi đơn hàng đang ở trạng thái CONFIRMED hoặc RENTED.");
         }
 
+        if (newEndDate == null || (order.getRentalEndDate() != null && !newEndDate.isAfter(order.getRentalEndDate()))) {
+            throw new BadRequestException("Ngày kết thúc gia hạn phải sau ngày trả hiện tại.");
+        }
+
         BigDecimal additionalFee = BigDecimal.ZERO;
 
         for (RentalOrderDetail detail : order.getDetails()) {

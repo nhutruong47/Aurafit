@@ -1,10 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { loadJson, saveJson } from './browserStorage';
+import { loadJson } from './browserStorage';
 import { fallbackCostumeImage } from '../utils/costumeUtils';
-
-const persistItems = (items) => {
-  saveJson('aurafitCartItems', items);
-};
 
 const initialItems = loadJson('aurafitCartItems', []);
 
@@ -137,7 +133,6 @@ const cartSlice = createSlice({
             existingItem[field] = item[field];
           }
         });
-        persistItems(state.items);
         return;
       }
 
@@ -146,21 +141,18 @@ const cartSlice = createSlice({
         quantity: item.quantity || 1,
         cartId: item.cartId || `${item.name}-${Date.now()}-${state.items.length}`,
       });
-      persistItems(state.items);
     },
     updateCartQuantity: (state, action) => {
       const { cartId, quantity } = action.payload;
 
       if (quantity < 1) {
         state.items = state.items.filter((item) => item.cartId !== cartId);
-        persistItems(state.items);
         return;
       }
 
       const item = state.items.find((cartItem) => cartItem.cartId === cartId);
       if (item) {
         item.quantity = quantity;
-        persistItems(state.items);
       }
     },
     updateCartItemDates: (state, action) => {
@@ -169,16 +161,13 @@ const cartSlice = createSlice({
       if (item) {
         item.rentalStartDate = rentalStartDate;
         item.rentalEndDate = rentalEndDate;
-        persistItems(state.items);
       }
     },
     removeCartItem: (state, action) => {
       state.items = state.items.filter((item) => item.cartId !== action.payload);
-      persistItems(state.items);
     },
     clearCart: (state) => {
       state.items = [];
-      persistItems([]);
     },
     setCartItems: (state, action) => {
       const payload = action.payload || [];
@@ -193,7 +182,6 @@ const cartSlice = createSlice({
 
       // Step 2: Group identical variants (costumeId + size + color)
       state.items = groupCartItems(flatItems);
-      persistItems(state.items);
     },
     updateCartItemVariant: (state, action) => {
       const { cartId, costumeItemId, sku, size, color, rentalStartDate, rentalEndDate, quantity } = action.payload;
@@ -207,7 +195,6 @@ const cartSlice = createSlice({
         if (rentalEndDate !== undefined) item.rentalEndDate = rentalEndDate;
         if (quantity !== undefined) item.quantity = quantity;
         item.meta = [item.size, item.color].filter(Boolean).join(' • ');
-        persistItems(state.items);
       }
     },
   },
