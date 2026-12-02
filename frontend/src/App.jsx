@@ -9,6 +9,7 @@ import Navbar from './components/layout/Navbar';
 import ToastContainer from './components/ui/ToastContainer';
 import StaffLayout from './components/layout/StaffLayout';
 import { applyRouteMeta } from './utils/pageMeta';
+import { trackPageView } from './utils/analytics';
 
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
 const CatalogPage = lazy(() => import('./pages/CatalogPage'));
@@ -208,6 +209,7 @@ function App() {
 
   useEffect(() => {
     applyRouteMeta(location.pathname);
+    trackPageView(location.pathname, document.title);
   }, [location.pathname]);
 
   useEffect(() => {

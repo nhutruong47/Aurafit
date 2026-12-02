@@ -1,0 +1,21 @@
+# AuraFit — Nền tảng cho thuê trang phục cao cấp & Thử đồ AI
+
+> AuraFit (https://aurafitstore.vercel.app) là nền tảng thương mại điện tử cho thuê trang phục tại Việt Nam, tích hợp công nghệ thử đồ ảo bằng AI (Virtual Try-On) và trợ lý phối đồ AI Stylist.
+
+## Danh mục trang phục chính
+- [Trang chủ](https://aurafitstore.vercel.app/): Khám phá bộ sưu tập nổi bật và ưu đãi thuê trang phục.
+- [Toàn bộ bộ sưu tập](https://aurafitstore.vercel.app/catalog): Tìm kiếm, lọc theo danh mục, kích cỡ, màu sắc và khoảng giá.
+- [Trang phục Cosplay](https://aurafitstore.vercel.app/catalog/cosplay): Đồ cosplay sự kiện, lễ hội, anime và chụp ảnh concept.
+- [Trang phục Truyền thống](https://aurafitstore.vercel.app/catalog/traditional): Áo dài, hanbok, kimono, cổ phục và trang phục lễ nghi.
+- [Trang phục Kỷ yếu](https://aurafitstore.vercel.app/catalog/yearbook): Đồ tốt nghiệp, áo dài kỷ yếu và concept chụp nhóm.
+- [Trang phục Sự kiện](https://aurafitstore.vercel.app/catalog/events): Vest, đầm dạ hội và trang phục dự tiệc, gala.
+- [Sự kiện & Ưu đãi](https://aurafitstore.vercel.app/events): Các chương trình khuyến mãi và ưu đãi theo mùa.
+
+## Quy trình & Chính sách thuê
+- [Chính sách thuê, đặt cọc & hoàn trả](https://aurafitstore.vercel.app/policy): Quy định đặt cọc, thời gian thuê tiêu chuẩn (4 / 8 / 12 ngày), gia hạn đơn thuê và hoàn cọc sau khi kiểm đồ.
+- [Hỗ trợ khách hàng & Câu hỏi thường gặp (FAQ)](https://aurafitstore.vercel.app/care): Hướng dẫn giao nhận qua GHN, thanh toán chuyển khoản VietQR/SePay, bảo hiểm hư hỏng nhẹ và tư vấn form dáng.
+
+## Tính năng nổi bật
+- **Virtual Try-On (Thử đồ AI):** Cho phép khách hàng tải ảnh cá nhân để xem trước trang phục trước khi thuê.
+- **AI Stylist:** Tư vấn chọn trang phục phù hợp theo sự kiện, vóc dáng và ngân sách.
+- **Đặt lịch giữ đồ theo ngày:** Kiểm tra tồn kho thực tế theo kích cỡ/màu sắc và lịch thuê để tránh trùng lịch.

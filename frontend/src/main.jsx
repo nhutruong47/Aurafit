@@ -8,6 +8,9 @@ import './index.css'
 import App from './App.jsx'
 import { store } from './store/store'
 import ErrorFallback from './components/common/ErrorFallback.jsx'
+import { initAnalytics } from './utils/analytics'
+
+initAnalytics()
 
 const sentryDsn = import.meta.env.VITE_SENTRY_DSN
 if (sentryDsn) {

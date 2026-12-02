@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import OrderSuccessHero from '../components/order-success/OrderSuccessHero';
 import OrderSelectionSection from '../components/order-success/OrderSelectionSection';
 import OrderSuccessSidebar from '../components/order-success/OrderSuccessSidebar';
 import OrderSuccessStorySection from '../components/order-success/OrderSuccessStorySection';
 import { fetchOrderDetail } from '../services/rentalOrderService';
 import { useCheckoutStore } from '../store/useCheckoutStore';
+import { trackPurchase } from '../utils/analytics';
 
 const fallbackItemImage =
   'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=85';
@@ -27,6 +28,14 @@ export default function RentalOrderSuccessPage({ cartItems = [], onNavigate }) {
   const [error, setError] = useState('');
   const [contextOrderId, setContextOrderId] = useState(null);
   const [isContextReady, setIsContextReady] = useState(false);
+  const trackedPurchaseOrderIdRef = useRef(null);
+
+  useEffect(() => {
+    if (order?.id && trackedPurchaseOrderIdRef.current !== order.id) {
+      trackedPurchaseOrderIdRef.current = order.id;
+      trackPurchase(order);
+    }
+  }, [order]);
 
   useEffect(() => {
     // Capture the order that opened this page. Clearing it when the customer

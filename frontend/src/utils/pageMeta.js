@@ -65,3 +65,23 @@ export function applyRouteMeta(pathname) {
   upsertMeta('name', 'twitter:card', 'summary_large_image');
   upsertCanonical(`${window.location.origin}${pathname}`);
 }
+
+export function applyProductMeta(product) {
+  if (!product?.name || typeof document === 'undefined') return;
+  const title = `${product.name} | Thuê trang phục AuraFit`;
+  const description = (product.description || `Thuê ${product.name} tại AuraFit — đặt lịch trực tuyến, hỗ trợ thử đồ AI và giao nhận toàn quốc.`)
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 160);
+  const image = product.imageUrls?.[0] || product.imageUrl || `${window.location.origin}/LogoAF.webp`;
+
+  document.title = title;
+  upsertMeta('name', 'description', description);
+  upsertMeta('property', 'og:title', title);
+  upsertMeta('property', 'og:description', description);
+  upsertMeta('property', 'og:type', 'product');
+  upsertMeta('property', 'og:image', image);
+  upsertMeta('name', 'twitter:title', title);
+  upsertMeta('name', 'twitter:description', description);
+  upsertMeta('name', 'twitter:image', image);
+}

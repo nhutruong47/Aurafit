@@ -22,6 +22,14 @@ import {
   getCostumeImage,
   toCartItemFromCostume,
 } from '../utils/costumeUtils';
+import { applyProductMeta } from '../utils/pageMeta';
+import {
+  buildBreadcrumbJsonLd,
+  buildProductJsonLd,
+  removeJsonLd,
+  upsertJsonLd,
+} from '../utils/structuredData';
+import { trackViewItem } from '../utils/analytics';
 
 const REVIEW_PAGE_SIZE = 6;
 const REVIEWABLE_ORDER_STATUSES = new Set(['RENTED', 'RETURNING', 'RETURNED', 'COMPLETED']);
@@ -139,6 +147,36 @@ export default function CostumeDetailPage({ onAddToCart, onRentNow, onNavigate, 
       isMounted = false;
     };
   }, [onNavigate, productId]);
+
+  const trackedViewIdRef = useRef(null);
+
+  useEffect(() => {
+    if (!product?.id) {
+      return undefined;
+    }
+
+    applyProductMeta(product);
+    const pageUrl = `${window.location.origin}/products/${product.id}`;
+    upsertJsonLd('product', buildProductJsonLd(product, reviewSummary, pageUrl));
+    upsertJsonLd(
+      'breadcrumb',
+      buildBreadcrumbJsonLd([
+        { name: 'Trang chủ', url: `${window.location.origin}/` },
+        { name: 'Bộ sưu tập', url: `${window.location.origin}/catalog` },
+        { name: product.name, url: pageUrl },
+      ])
+    );
+
+    if (trackedViewIdRef.current !== product.id) {
+      trackedViewIdRef.current = product.id;
+      trackViewItem(product);
+    }
+
+    return () => {
+      removeJsonLd('product');
+      removeJsonLd('breadcrumb');
+    };
+  }, [product, reviewSummary]);
 
   useEffect(() => {
     if (!productId) {

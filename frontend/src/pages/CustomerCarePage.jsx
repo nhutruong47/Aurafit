@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import CareFaqSection from '../components/care/CareFaqSection';
+import { buildFaqJsonLd, removeJsonLd, upsertJsonLd } from '../utils/structuredData';
 
 const faqSections = [
   {
@@ -45,6 +46,11 @@ const careChannels = [
 
 export default function CustomerCarePage() {
   const [openQuestion, setOpenQuestion] = useState('shipping-0');
+
+  useEffect(() => {
+    upsertJsonLd('faq', buildFaqJsonLd(faqSections));
+    return () => removeJsonLd('faq');
+  }, []);
 
   const toggleQuestion = (sectionId, index) => {
     const key = `${sectionId}-${index}`;
