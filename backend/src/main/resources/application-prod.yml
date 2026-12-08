@@ -1,8 +1,8 @@
 # =============================================================================
 # AuraFit – PROD Profile (Template – do NOT commit real credentials)
 # =============================================================================
-# Activate via: --spring.profiles.active=prod
-# Inject secrets through environment variables or a vault.
+# Activate via: SPRING_PROFILES_ACTIVE=prod (or --spring.profiles.active=prod)
+# Inject all secrets through Render environment variables.
 # =============================================================================
 
 spring:
@@ -45,6 +45,8 @@ spring:
 
 jwt:
   secret: ${JWT_SECRET}
+  access-token-expiration: ${JWT_ACCESS_TOKEN_EXPIRATION_MS:1800000}     # 30 minutes
+  refresh-token-expiration: ${JWT_REFRESH_TOKEN_EXPIRATION_MS:604800000} # 7 days
 
 app:
   cors:
@@ -52,14 +54,52 @@ app:
     allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:https://aurafit-iota.vercel.app,https://aurafitstore.vercel.app}
 
   auth:
-    cookie-secure: true                 # refresh cookie must only travel over HTTPS
+    cookie-secure: true                   # refresh cookie must only travel over HTTPS
 
-# -- SePay ---------------------------------------------------------------------
+  dev:
+    payment-simulator:
+      enabled: false                      # NEVER expose test payment webhook in production
+
+# -- Cloudinary (Image CDN) ----------------------------------------------------
+cloudinary:
+  cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+  api-key: ${CLOUDINARY_API_KEY:}
+  api-secret: ${CLOUDINARY_API_SECRET:}
+
+# -- SePay (VietQR Bank Transfer) ----------------------------------------------
 sepay:
-  api-key: ${SEPAY_API_KEY:}          # MUST be injected from Render environment
+  api-key: ${SEPAY_API_KEY:}              # MUST be injected from Render environment
   webhook-secret: ${SEPAY_WEBHOOK_SECRET:}
   va-account: ${SEPAY_VA_ACCOUNT:}
   vietqr-base-url: ${SEPAY_VIETQR_BASE_URL:https://qr.sepay.vn/img}
+
+# -- GHN (Giao Hàng Nhanh - Production Gateway) --------------------------------
+ghn:
+  api:
+    url: ${GHN_API_URL:https://online-gateway.ghn.vn/shiip/public-api}
+    token: ${GHN_API_TOKEN:}
+  shop:
+    id: ${GHN_SHOP_ID:}
+  webhook-token: ${GHN_WEBHOOK_TOKEN:}
+
+# -- AI Providers (Gemini Stylist / OpenAI Try-On) -----------------------------
+ai:
+  enabled: ${AI_ENABLED:true}
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-3.5-flash}
+    base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta}
+
+openai:
+  api-key: ${OPENAI_API_KEY:}
+  image-model: ${OPENAI_IMAGE_MODEL:gpt-image-1}
+  image-size: ${OPENAI_IMAGE_SIZE:1024x1024}
+
+# -- Sentry Observability ------------------------------------------------------
+sentry:
+  dsn: ${SENTRY_DSN:}
+  traces-sample-rate: ${SENTRY_TRACES_SAMPLE_RATE:0.1}
+  environment: prod
 
 # -- OpenAPI / Swagger ---------------------------------------------------------
 springdoc:

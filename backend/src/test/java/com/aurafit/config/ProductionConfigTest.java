@@ -41,4 +41,14 @@ class ProductionConfigTest {
                 .contains("swagger-ui:")
                 .contains("enabled: false");
     }
+
+    @Test
+    void prodYml_usesProductionGhnGatewayAndDisablesPaymentSimulator() throws Exception {
+        String prod = Files.readString(Path.of("src/main/resources/application-prod.yml"));
+        assertThat(prod)
+                .contains("https://online-gateway.ghn.vn/shiip/public-api")
+                .doesNotContain("dev-online-gateway.ghn.vn")
+                .contains("payment-simulator:")
+                .contains("cookie-secure: true");
+    }
 }
