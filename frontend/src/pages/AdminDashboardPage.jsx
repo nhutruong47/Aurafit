@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import AdminCategoriesSection from '../components/admin/AdminCategoriesSection';
 import AdminEventsSection from '../components/admin/AdminEventsSection';
 import AiInsightTab from '../components/admin/AiInsightTab';
-import AdminOverviewTab from '../components/admin/AdminOverviewTab';
+import AdminOverviewSection from '../components/admin/AdminOverviewSection';
 import AdminOrdersSection from '../components/admin/AdminOrdersSection';
 import AdminProductsSection from '../components/admin/AdminProductsSection';
 import AdminReviewSection from '../components/admin/AdminReviewSection';
@@ -177,7 +177,7 @@ export default function AdminDashboardPage({ currentUser }) {
         {/* Main content area — 100% width */}
         <div className="min-w-0 flex-1 p-5 md:p-8">
           {activeTab === 'overview' && isAdmin && (
-            <AdminOverviewTab onNavigate={setActiveTab} />
+            <AdminOverviewSection onNavigate={setActiveTab} />
           )}
           {activeTab === 'orders' && isAdmin && <AdminOrdersSection />}
           {activeTab === 'revenue' && isAdmin && <AdminRevenueSection />}
