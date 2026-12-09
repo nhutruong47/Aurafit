@@ -165,6 +165,11 @@ ghn:
   shop:
     id: ${GHN_SHOP_ID:}
 
+  # Shop pickup address used to quote shipping fees (GHN district ID / ward code).
+  store:
+    district-id: ${GHN_STORE_DISTRICT_ID:1444}
+    ward-code: ${GHN_STORE_WARD_CODE:20308}
+
   # Shared secret that GHN must send (X-Webhook-Token header or ?token= in the callback URL).
   # Empty = GHN webhook disabled (every call is rejected).
   webhook-token: ${GHN_WEBHOOK_TOKEN:}

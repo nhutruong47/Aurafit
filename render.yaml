@@ -63,6 +63,12 @@ services:
         sync: false
       - key: GHN_WEBHOOK_TOKEN
         sync: false
+      # Shop pickup address (GHN district ID / ward code) — not secret.
+      # Never leave these blank: an empty value breaks backend startup.
+      - key: GHN_STORE_DISTRICT_ID
+        value: "1444"
+      - key: GHN_STORE_WARD_CODE
+        value: "20308"
 
       # AI Services (Gemini Stylist, OpenAI Try-On, Replicate Try-On)
       - key: AI_ENABLED
