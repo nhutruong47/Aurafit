@@ -24,16 +24,6 @@ export const verifyOtpAndRegister = async ({ email, otpCode }) =>
     'Không thể hoàn tất đăng ký.'
   );
 
-export const registerUser = async (userData) =>
-  requestAuthApi(
-    {
-      url: '/auth/register',
-      method: 'POST',
-      data: userData,
-    },
-    'Không thể đăng ký tài khoản.'
-  );
-
 export const loginUser = async (credentials) =>
   requestAuthApi(
     {
@@ -42,15 +32,6 @@ export const loginUser = async (credentials) =>
       data: credentials,
     },
     'Không thể đăng nhập.'
-  );
-
-export const refreshAccessToken = async () =>
-  requestAuthApi(
-    {
-      url: '/auth/refresh',
-      method: 'POST',
-    },
-    'Không thể làm mới phiên đăng nhập.'
   );
 
 export const logoutUser = async () =>

@@ -1,7 +1,6 @@
 package com.aurafit.business.user.service.impl;
 
 import com.aurafit.business.auth.dto.request.AuthRequest;
-import com.aurafit.business.auth.dto.request.RegisterRequest;
 import com.aurafit.business.user.dto.request.ChangePasswordRequestDTO;
 import com.aurafit.business.user.dto.request.StaffCreateRequest;
 import com.aurafit.business.auth.dto.response.AuthResponseDTO;
@@ -44,21 +43,6 @@ public class UserServiceImpl implements UserService {
         this.passwordEncoder = passwordEncoder;
         this.jwtTokenProvider = jwtTokenProvider;
         this.customUserDetailsService = customUserDetailsService;
-    }
-
-    @Override
-    public void register(RegisterRequest request) {
-        if (userRepository.existsByEmail(request.getEmail())) {
-            throw new ConflictException("Email nay da duoc su dung.");
-        }
-
-        User user = new User();
-        user.setFullName(request.getFullName());
-        user.setEmail(request.getEmail());
-        user.setPhone(request.getPhone());
-        user.setPasswordHash(passwordEncoder.encode(request.getPassword()));
-
-        userRepository.save(user);
     }
 
     @Override

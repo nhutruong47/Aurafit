@@ -1,7 +1,6 @@
 package com.aurafit.business.user.service;
 
 import com.aurafit.business.auth.dto.request.AuthRequest;
-import com.aurafit.business.auth.dto.request.RegisterRequest;
 import com.aurafit.business.user.dto.request.ChangePasswordRequestDTO;
 import com.aurafit.business.user.dto.request.StaffCreateRequest;
 import com.aurafit.business.auth.dto.response.AuthResponseDTO;
@@ -12,8 +11,6 @@ import com.aurafit.business.user.enums.Role;
 import com.aurafit.business.user.enums.UserStatus;
 
 public interface UserService {
-
-    void register(RegisterRequest request);
 
     AuthResponseDTO login(AuthRequest request);
 

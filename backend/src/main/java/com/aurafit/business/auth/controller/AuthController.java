@@ -3,7 +3,6 @@ package com.aurafit.business.auth.controller;
 import com.aurafit.business.auth.dto.request.AuthRequest;
 import com.aurafit.business.auth.dto.request.ForgotPasswordRequest;
 import com.aurafit.business.auth.dto.request.OtpRequestDTO;
-import com.aurafit.business.auth.dto.request.RegisterRequest;
 import com.aurafit.business.auth.dto.request.ResetPasswordRequest;
 import com.aurafit.business.auth.dto.request.VerifyOtpRequestDTO;
 import com.aurafit.common.dto.response.ApiResponse;
@@ -44,32 +43,9 @@ public class AuthController {
         this.userService = userService;
     }
 
-    // ── Registration ─────────────────────────────────────────────────────
-
-    @PostMapping("/register")
-    @Operation(summary = "Register a new customer account",
-            description = "Gmail addresses require OTP verification first. Other emails are registered directly.")
-    public ResponseEntity<ApiResponse<?>> register(@Valid @RequestBody RegisterRequest request) {
-        boolean isGmail = request.getEmail() != null
-                && request.getEmail().toLowerCase().endsWith("@gmail.com");
-
-        if (isGmail) {
-            OtpSentResponse result = authService.requestOtp(
-                    new OtpRequestDTO(
-                            request.getEmail(),
-                            request.getFullName(),
-                            request.getPhone(),
-                            request.getPassword()));
-            return ResponseEntity.ok(ApiResponse.success(
-                    "Email Gmail can xac thuc OTP. Ma xac thuc da duoc gui.", result));
-        }
-
-        userService.register(request);
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.success("Đăng ký tài khoản thành công.", HttpStatus.CREATED));
-    }
-
-    // ── OTP Flow ─────────────────────────────────────────────────────────
+    // ── Registration (OTP only) ──────────────────────────────────────────
+    // Every account must prove ownership of its email: there is deliberately no
+    // direct POST /register that creates a user without an OTP.
 
     /**
      * Step 1 — Request OTP.
